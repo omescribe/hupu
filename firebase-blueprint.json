@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "users": {
+      "title": "Users",
+      "description": "User profiles stored in Firestore",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "habits": {
+      "title": "Habits",
+      "description": "Habit definitions tracked by users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["daily", "weekly", "custom"] },
+        "targetDaysPerWeek": { "type": "number" },
+        "timeOfDay": { "type": "string", "enum": ["morning", "afternoon", "evening", "anytime"] },
+        "color": { "type": "string" },
+        "icon": { "type": "string" },
+        "targetValue": { "type": "number" },
+        "unit": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "currentStreak": { "type": "number" },
+        "bestStreak": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "frequency"]
+    },
+    "logs": {
+      "title": "Habit Logs",
+      "description": "Daily completion records for habits",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "habitId": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string", "description": "YYYY-MM-DD" },
+        "value": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "note": { "type": "string" }
+      },
+      "required": ["habitId", "userId", "date", "completed"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/users" },
+      "description": "User profiles collection"
+    },
+    "/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/habits" },
+      "description": "User habits collection"
+    },
+    "/logs/{logId}": {
+      "schema": { "$ref": "#/entities/logs" },
+      "description": "User habit execution logs collection"
+    }
+  }
+}

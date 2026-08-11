@@ -1,0 +1,6 @@
+{
+  "name": "HabitPulse - Realtime Habit Tracker PWA",
+  "description": "App web progresiva (PWA) con base de datos Firestore en tiempo real para gestionar hábitos, rachas, estadísticas y seguimiento diario.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
